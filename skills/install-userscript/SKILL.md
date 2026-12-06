@@ -33,5 +33,11 @@ Browser: Claude in Chrome, the user's own Chrome (where their Tampermonkey lives
 
 ## Notes
 
+- **Observed 2026-12-06 (Tampermonkey BETA, Chrome on Linux):** the agent can open the install page, but can't read, screenshot or click it
+  (`chrome-extension://…/ask.html` is off-limits to Claude in Chrome). So the user clicks Install. If the user picks "process with Chrome",
+  the tab shows the raw code (`#bypass=true`) and re-opening the URL doesn't bring the install page back. Fallback: put the raw URL on the
+  clipboard (`wl-copy` on Wayland), and the user goes to Dashboard → Utilities → Import from URL. The user also had to reload the extension
+  (Chrome's user-scripts permission) before scripts ran. Proof that worked: `read_console_messages` pattern `<prefix>` on a matching page after a reload.
+
 - Never trigger browser dialogs. If the script's page is a signed-in session (bank, health fund), only read it in the proof step.
 - Scripts that run on sensitive sites should be the user's own or reviewed: read the source before installing, and say in one line what it does.
