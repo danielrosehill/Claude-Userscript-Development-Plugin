@@ -11,7 +11,7 @@ Create a new userscript file ready to load into Tampermonkey.
 
 Order of precedence:
 1. `$USERSCRIPT_REPOS_BASE` env var
-2. `userscripts_base_path` from `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development/config.json`
+2. `userscripts_base_path` from `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/user-scripts/config.json` (if absent, the legacy `.../claude-plugins/userscript-development/config.json`)
 3. Ask the user
 
 ## Inputs

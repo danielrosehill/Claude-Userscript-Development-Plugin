@@ -1,6 +1,8 @@
-# Userscript Development
+# User Scripts
 
-Develop, test, and publish Tampermonkey (and Greasemonkey-compatible) userscripts from inside Claude Code — scaffolding, in-browser validation via Claude in Chrome, README generation, semver-aware version bumping.
+Develop, test, install and publish browser user scripts from inside Claude Code. Tampermonkey (and Greasemonkey/Violentmonkey-compatible) support is a set of skills within the plugin: scaffolding, in-browser validation via Claude in Chrome, README generation, semver-aware version bumping.
+
+Formerly `userscript-development`. Saved settings moved from `.../claude-plugins/userscript-development/` to `.../claude-plugins/user-scripts/`; `onboard` moves an existing config across, and the skills still read the old location if the new one is absent.
 
 ## Skills
 
@@ -20,14 +22,14 @@ The user can declare where they keep their userscript repos:
 
 - **Env var:** `USERSCRIPT_REPOS_BASE=/path/to/userscripts` (takes precedence)
 - **Config:** `userscripts_base_path` written by `onboard` to
-  `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development/config.json`
+  `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/user-scripts/config.json`
 
 Skipping is fine — skills will ask for a path each time if neither is set.
 
 ## Installation
 
 ```bash
-claude plugins install userscript-development@danielrosehill
+claude plugins install user-scripts@danielrosehill
 ```
 
 ## Reference

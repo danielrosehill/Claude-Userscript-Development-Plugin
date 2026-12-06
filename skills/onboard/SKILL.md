@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: First-run setup for userscript-development. Optionally records the user's userscript repos base directory so other skills can default new userscripts there. Skipping is fine — the plugin works without it.
+description: First-run setup for the user-scripts plugin. Optionally records the user's userscript repos base directory so other skills can default new userscripts there. Skipping is fine — the plugin works without it.
 ---
 
 # Onboard
@@ -10,14 +10,17 @@ One-time setup. Captures (optionally) where the user keeps their userscript repo
 ## Data location
 
 ```
-${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development/config.json
+${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/user-scripts/config.json
 ```
 
 ## Steps
 
 1. Compute the data root:
    ```bash
-   DATA_ROOT="${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development"
+   DATA_ROOT="${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/user-scripts"
+   LEGACY="${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development"
+   # plugin was renamed from userscript-development: carry an existing config across once
+   [ -d "$LEGACY" ] && [ ! -e "$DATA_ROOT" ] && mv "$LEGACY" "$DATA_ROOT"
    mkdir -p "$DATA_ROOT"
    ```
 2. Ask the user: "Where do you keep your userscript repos? (e.g. `~/repos/github/userscripts`). Press enter to skip — the plugin works without it." Accept absolute or `~`-prefixed paths; expand `~`.

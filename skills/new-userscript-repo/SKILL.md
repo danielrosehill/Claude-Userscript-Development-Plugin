@@ -15,7 +15,7 @@ Spin up a clean per-script workspace. This is the **bootstrap** step — it does
    - Private is fine for personal scripts, but warn: Tampermonkey users will need to pre-authenticate the raw URL or download manually.
 3. **Base directory** — resolve in this order:
    1. `$USERSCRIPT_REPOS_BASE` env var
-   2. `userscripts_base_path` in `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/userscript-development/config.json`
+   2. `userscripts_base_path` in `${CLAUDE_USER_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/claude-plugins}/user-scripts/config.json` (if absent, the legacy `.../claude-plugins/userscript-development/config.json`)
    3. Ask the user (and offer to save it for next time)
 
 ## Steps
@@ -34,7 +34,7 @@ Spin up a clean per-script workspace. This is the **bootstrap** step — it does
    ```markdown
    # <repo-name>
 
-   Tampermonkey userscript. Authored with the [`userscript-development`](https://github.com/danielrosehill/Claude-Userscript-Development-Plugin) Claude Code plugin.
+   Tampermonkey userscript. Authored with the [`user-scripts`](https://github.com/danielrosehill/Claude-Userscript-Development-Plugin) Claude Code plugin.
 
    Run `/new-userscript` inside this repo to scaffold the `.user.js`.
    ```
@@ -49,7 +49,7 @@ Spin up a clean per-script workspace. This is the **bootstrap** step — it does
    ```
 7. Install this plugin at **project scope** so it's available in that repo's Claude Code sessions but doesn't pollute the global skill list:
    ```bash
-   claude plugins install userscript-development@danielrosehill --scope project
+   claude plugins install user-scripts@danielrosehill --scope project
    ```
 8. **End task.** Tell the user:
    - The repo URL.
