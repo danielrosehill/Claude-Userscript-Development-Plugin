@@ -10,6 +10,7 @@ Develop, test, and publish Tampermonkey (and Greasemonkey-compatible) userscript
 - `test-userscript` — validate behavior live in a real Chrome tab via the Claude in Chrome MCP.
 - `publish-userscript` — push to GitHub and wire `@updateURL` / `@downloadURL` so Tampermonkey can install from the raw URL.
 - `generate-readme` — build a clean repo README from the metadata block.
+- `install-userscript` — install or update a userscript in the user's Tampermonkey/Violentmonkey via Claude in Chrome, and prove it runs.
 - `bump-version` — increment `@version` (Tampermonkey only auto-updates on monotonic version increase), commit, tag, push.
 - `docs-lookup` — fetch the official Tampermonkey docs on demand.
 
